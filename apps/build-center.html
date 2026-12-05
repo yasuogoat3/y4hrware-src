@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Y4hrware Build Center</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d0d;--panel:#121212;--card:rgba(255,255,255,.035);--border:rgba(255,255,255,.085);--text:#eef1fa;--muted:#9299a8;--accent:#928593;--green:#4ade80;--red:#f2495c;font-family:Inter,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:var(--bg);color:var(--text);font-size:13px}button{font:inherit;color:inherit;cursor:pointer}.hidden{display:none!important}
+.titlebar{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 16px;background:#121212;border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:750;letter-spacing:.02em}.brand-mark{width:19px;height:19px;display:grid;place-items:center}.brand-mark img{width:19px;height:19px;object-fit:contain}.window-controls{display:flex;gap:6px}.window-controls button{width:30px;height:25px;border:1px solid var(--border);border-radius:6px;background:transparent;color:#c7cde3}.window-controls button:hover{background:rgba(255,255,255,.09)}.window-controls .close:hover{background:rgba(242,73,92,.3)}
+.shell{height:calc(100% - 42px);display:flex}.sidebar{width:46px;flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 0;background:#121212;border-right:1px solid var(--border)}.side-nav{display:flex;flex-direction:column;gap:8px}.nav-btn{width:30px;height:30px;border:1px solid transparent;border-radius:8px;background:transparent;color:#9ca3af;display:grid;place-items:center}.nav-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nav-btn:hover,.nav-btn.active{color:#fff;background:color-mix(in srgb,var(--accent) 22%,transparent);border-color:color-mix(in srgb,var(--accent) 48%,transparent)}.sidebar-bottom{margin-top:auto}
+.main{flex:1;min-width:0;min-height:0;overflow:auto;padding:21px 27px;background:radial-gradient(ellipse at 50% -20%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 55%),#0d0d0d}.view{max-width:1280px;margin:0 auto}.view-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:16px}.view-head h1{font-size:23px;margin:0;font-weight:760;letter-spacing:-.03em}.view-head p{margin:6px 0 0;color:var(--muted);font-size:11px}.eyebrow{display:inline-block;margin-bottom:8px;color:var(--accent);font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.status-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.035);color:var(--muted);font-size:9px;font-weight:700}.status-pill i{width:6px;height:6px;border-radius:50%;background:#697080}.status-pill.ready i{background:var(--green);box-shadow:0 0 8px var(--green)}.status-pill.running{color:#e5d7ff;border-color:color-mix(in srgb,var(--accent) 42%,transparent);background:color-mix(in srgb,var(--accent) 11%,transparent)}.status-pill.running i{background:var(--accent);box-shadow:0 0 8px var(--accent);animation:pulse 1s infinite alternate}@keyframes pulse{to{opacity:.35}}
+.hero{--c:var(--accent);position:relative;min-height:158px;padding:22px 24px;border:1px solid var(--border);border-radius:13px;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(112deg,color-mix(in srgb,var(--c) 22%,#141414),color-mix(in srgb,var(--c) 9%,#121212) 56%,#121212)}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,12,12,.55),transparent 82%);pointer-events:none}.hero-copy,.hero-art{position:relative;z-index:1}.hero-copy{max-width:710px}.hero h2{margin:0 0 7px;font-size:27px;letter-spacing:-.04em}.hero p{max-width:650px;margin:0;color:#b3b9c5;font-size:11px;line-height:1.55}.hero-meta{display:flex;gap:8px;margin-top:14px}.meta-pill{padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:rgba(0,0,0,.25)}.meta-pill small{display:block;color:var(--muted);font-size:8px}.meta-pill b{display:block;margin-top:3px;font-size:10px}.hero-art{width:112px;height:112px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--c) 38%,transparent),transparent 72%);filter:drop-shadow(0 10px 28px rgba(0,0,0,.4))}.hero-art svg{width:64px;height:64px;color:color-mix(in srgb,var(--c) 84%,white)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 1px 9px}.section-head h2{margin:0;font-size:13px;font-weight:750}.muted{color:var(--muted);font-size:10px}
+.target-grid{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:9px}.target-card{--c:var(--accent);position:relative;min-width:0;height:99px;padding:12px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.025);text-align:left;transition:transform .14s,border-color .14s,background .14s,box-shadow .14s}.target-card:hover{transform:translateY(-2px);background:rgba(255,255,255,.06);border-color:color-mix(in srgb,var(--c) 52%,transparent)}.target-card.selected{background:color-mix(in srgb,var(--c) 11%,#141414);border-color:color-mix(in srgb,var(--c) 78%,white);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 22%,transparent)}.target-icon{width:31px;height:31px;margin-bottom:8px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--c) 36%,transparent);border-radius:8px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);font-size:10px;font-weight:850;letter-spacing:-.04em}.target-icon img{width:23px;height:23px;object-fit:contain;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}.target-card strong{display:block;overflow:hidden;color:var(--text);font-size:10px;text-overflow:ellipsis;white-space:nowrap}.target-card small{display:block;margin-top:3px;overflow:hidden;color:var(--muted);font-size:8px;text-overflow:ellipsis;white-space:nowrap}.target-card.selected:after{content:"";position:absolute;top:11px;right:11px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}.target-card.all-card{--c:#928593}.target-card.all-card .target-icon{font-size:14px}
+.mode-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.mode-card{min-height:60px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:rgba(255,255,255,.025);text-align:left;transition:border-color .15s,background .15s}.mode-card:hover{background:rgba(255,255,255,.055)}.mode-card.selected{border-color:color-mix(in srgb,var(--accent) 70%,white);background:color-mix(in srgb,var(--accent) 13%,#121212)}.mode-card strong{display:block;font-size:10px}.mode-card small{display:block;margin-top:4px;color:var(--muted);font-size:8px;line-height:1.4}.mode-card.test strong{color:#e7bc75}.mode-note{min-height:27px;margin:8px 2px 0;color:var(--muted);font-size:9px;line-height:1.45}
+.action-row{display:flex;align-items:center;gap:9px;margin:8px 0 18px}.primary,.secondary{height:35px;padding:0 15px;border:1px solid transparent;border-radius:8px;font-size:10px;font-weight:750}.primary{background:var(--accent);color:#fff;box-shadow:0 5px 16px color-mix(in srgb,var(--accent) 25%,transparent)}.primary:hover{filter:brightness(1.12)}.primary:disabled{opacity:.58;cursor:progress}.secondary{border-color:var(--border);background:rgba(255,255,255,.065);color:var(--text)}.secondary:hover{background:rgba(255,255,255,.12)}.action-copy{margin-left:auto;color:var(--muted);font-size:9px;text-align:right}
+.terminal{overflow:hidden;border:1px solid var(--border);border-radius:10px;background:rgba(0,0,0,.32)}.terminal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.025)}.terminal-title{display:flex;align-items:center;gap:8px;font-size:9px;font-weight:750;letter-spacing:.04em}.terminal-dots{display:flex;gap:4px}.terminal-dots i{width:6px;height:6px;border-radius:50%;background:#51525c}.terminal-dots i:first-child{background:#f2495c}.terminal-dots i:nth-child(2){background:#e2af62}.terminal-dots i:nth-child(3){background:#4ade80}.terminal-status{color:var(--muted);font-size:8px}.terminal-output{height:126px;overflow:auto;padding:11px 13px;color:#c6cbd6;font:10px/1.6 Consolas,"Cascadia Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere}.terminal-output .placeholder{color:#687080}.footer{display:flex;justify-content:space-between;gap:12px;margin:9px 1px 0;color:#747b89;font-size:8px}
+.toast{position:fixed;right:18px;bottom:18px;z-index:9;max-width:360px;padding:11px 14px;border:1px solid var(--border);border-radius:9px;background:#1b1b1b;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:10px}.toast.error{border-color:rgba(242,73,92,.5);color:#ff9aa4}
+@media(max-width:1000px){.main{padding:17px}.target-grid{grid-template-columns:repeat(4,minmax(110px,1fr))}.hero-art{opacity:.72}}
+@media(max-width:760px){.target-grid{grid-template-columns:repeat(3,minmax(100px,1fr))}.mode-row{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-art{display:none}.view-head{margin-bottom:12px}}
+</style>
+</head>
+<body>
+<header class="titlebar" id="titlebar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"><img id="brandIcon" alt=""></span>Y4hrware Build Center</div>
+  <div class="window-controls"><button type="button" title="Minimize" aria-label="Minimize" onclick="nativeMinimize()">−</button><button type="button" class="close" title="Close" aria-label="Close" onclick="appClose()">×</button></div>
+</header>
+<main class="shell">
+  <nav class="sidebar" aria-label="Build Center sections">
+    <div class="side-nav"><button class="nav-btn active" title="Build apps" aria-label="Build apps"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg></button></div>
+    <div class="side-nav sidebar-bottom"><button class="nav-btn" id="openBuildFolder" title="Open build output folder" aria-label="Open build output folder"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 10h18"/></svg></button></div>
+  </nav>
+  <section class="main">
+    <div class="view">
+      <header class="view-head"><div><span class="eyebrow">Y4HRWARE / DEVELOPMENT</span><h1>Build Center</h1><p>Choose an app, select a build mode, and follow the output here.</p></div><span class="status-pill ready" id="statusPill"><i></i><span id="statusText">READY</span></span></header>
+      <article class="hero" id="hero">
+        <div class="hero-copy"><span class="eyebrow" id="targetEyebrow">BUILD TARGET</span><h2 id="heroTitle">All applications</h2><p id="heroDescription">Build every application profile and the Y4hrware Launcher in sequence using the repository build pipeline.</p><div class="hero-meta"><div class="meta-pill"><small>BUILD PIPELINE</small><b>apps/build.ps1</b></div><div class="meta-pill"><small>OUTPUT</small><b>build-apps/</b></div></div></div>
+        <div class="hero-art" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M14 18h36l-4 32H18l-4-32Z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M23 18v-3a9 9 0 0 1 18 0v3M24 32l6 6 12-13" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 10h7M49 8h7M8 49h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".65"/></svg></div>
+      </article>
+      <div class="section-head"><h2>Choose applications</h2><span class="muted" id="targetCount">Loading app catalog...</span></div>
+      <div class="target-grid" id="targetGrid" aria-label="Application build targets"></div>
+      <div class="section-head"><h2>Build mode</h2><span class="muted">Test builds use isolated output directories</span></div>
+      <div class="mode-row" id="modeRow">
+        <button class="mode-card selected" type="button" data-mode="release"><strong>Release</strong><small>Normal licensing and updates</small></button>
+        <button class="mode-card test" type="button" data-mode="offline"><strong>Offline test</strong><small>Offline services disabled</small></button>
+        <button class="mode-card test" type="button" data-mode="no-license"><strong>No-license test</strong><small>Local test without activation</small></button>
+        <button class="mode-card test" type="button" data-mode="no-auto-update"><strong>No-auto-update</strong><small>Test build with updates disabled</small></button>
+      </div>
+      <div class="mode-note" id="modeNote">Release mode builds the selected target with standard licensing and update behavior.</div>
+      <div class="action-row"><button class="primary" id="buildButton" type="button">Build all</button><button class="secondary" id="openOutputButton" type="button">Open build folder</button><span class="action-copy" id="actionHint">Builds run locally using the repository's existing PowerShell script.</span></div>
+      <section class="terminal" aria-label="Build output">
+        <header class="terminal-head"><span class="terminal-title"><span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>BUILD OUTPUT</span><span class="terminal-status" id="terminalStatus">Waiting for a build</span></header>
+        <pre class="terminal-output" id="terminalOutput" aria-live="polite"><span class="placeholder">Build output will appear here. Select a target above to get started.</span></pre>
+      </section>
+      <footer class="footer"><span>Y4hrware Build Center</span><span id="footerTarget">Target: all applications</span></footer>
+    </div>
+  </section>
+</main>
+<div class="toast hidden" id="toast" role="status"></div>
+<script>
+const apps=Array.isArray(window.__BUILD_APP_TARGETS__)?window.__BUILD_APP_TARGETS__:[];
+const launcher={id:'launcher',displayName:'Y4hrware Launcher',accentColor:'#928593',enabledModules:[],iconUrl:window.__BUILD_LAUNCHER_ICON__||''};
+const allTarget={id:'all',displayName:'All applications + launcher',accentColor:'#928593'};
+const targets=[allTarget,...apps,launcher];
+document.getElementById('brandIcon').src=apps.find(app=>app.id==='full')?.iconUrl||'';
+const modes=[
+ {id:'release',label:'Release',note:'Release mode builds the selected target with standard licensing and update behavior.'},
+ {id:'offline',label:'Offline test',note:'Offline test builds disable online services and automatic updates, and use a separate output directory.'},
+ {id:'no-license',label:'No-license test',note:'No-license test builds skip license activation and automatic updates, using a separate output directory.'},
+ {id:'no-auto-update',label:'No-auto-update',note:'This test build disables automatic updates and uses a separate output directory.'}
+];
+let selectedId='all',selectedMode='release',buildCursor=0,pollTimer=0,buildRunning=false,toastTimer=0;
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const parseNativeResult=value=>typeof value==='string'?JSON.parse(value):value;
+const isValidColor=value=>/^#[0-9a-f]{6}$/i.test(String(value||''));
+const selectedTarget=()=>targets.find(target=>target.id===selectedId)||allTarget;
+function targetGlyph(target){if(target.id==='all')return'▦';if(target.id==='launcher')return'Y';return target.displayName.replace(/^Y4hrware\s*/i,'').split(/\s+/).slice(0,2).map(part=>part[0]||'').join('').toUpperCase()}
+function renderTargets(){
+ const grid=document.getElementById('targetGrid');
+ grid.innerHTML=targets.map(target=>{
+  const accent=isValidColor(target.accentColor)?target.accentColor:'#928593';
+  const details=target.id==='all'?`${apps.length} app profiles + launcher`:target.id==='launcher'?'Standalone launcher':`${(target.enabledModules||[]).length} integrated modules`;
+  const icon=target.iconUrl?`<img src="${escapeHtml(target.iconUrl)}" alt="">`:escapeHtml(targetGlyph(target));
+  return `<button type="button" class="target-card ${target.id==='all'?'all-card':''} ${target.id===selectedId?'selected':''}" data-target="${escapeHtml(target.id)}" style="--c:${accent}" aria-pressed="${target.id===selectedId}"><span class="target-icon">${icon}</span><strong>${escapeHtml(target.displayName)}</strong><small>${escapeHtml(details)}</small></button>`
+ }).join('');
+ document.getElementById('targetCount').textContent=`${apps.length} app profiles · launcher`;
+}
+function selectTarget(id){
+ if(buildRunning)return;
+ selectedId=targets.some(target=>target.id===id)?id:'all';
+ const target=selectedTarget(),isAll=target.id==='all',accent=isValidColor(target.accentColor)?target.accentColor:'#928593';
+ document.documentElement.style.setProperty('--accent',accent);
+ document.getElementById('hero').style.setProperty('--c',accent);
+ document.getElementById('heroTitle').textContent=isAll?'All applications':target.displayName;
+ document.getElementById('heroDescription').textContent=isAll
+  ?`Build all ${apps.length} app profiles and the Y4hrware Launcher in sequence using the repository build pipeline.`
+  :`Build ${target.displayName} using the existing PowerShell build pipeline. Output is written to a dedicated build-apps directory.`;
+ document.getElementById('targetEyebrow').textContent=isAll?'BUILD TARGET':'SELECTED APP';
+ document.getElementById('buildButton').textContent=isAll?'Build all':'Build app';
+ document.getElementById('footerTarget').textContent=`Target: ${target.displayName}`;
+ renderTargets();
+}
+function selectMode(id){
+ if(buildRunning)return;
+ selectedMode=modes.some(mode=>mode.id===id)?id:'release';
+ document.querySelectorAll('[data-mode]').forEach(button=>button.classList.toggle('selected',button.dataset.mode===selectedMode));
+ document.getElementById('modeNote').textContent=modes.find(mode=>mode.id===selectedMode).note;
+}
+function appendOutput(text){
+ if(!text)return;
+ const output=document.getElementById('terminalOutput');
+ if(output.querySelector('.placeholder'))output.textContent='';
+ output.textContent+=text;
+ if(!text.endsWith('\n'))output.textContent+='\n';
+ if(output.textContent.length>800000)output.textContent=output.textContent.slice(-700000);
+ output.scrollTop=output.scrollHeight;
+}
+function setRunning(running){
+ buildRunning=running;
+ document.getElementById('buildButton').disabled=running;
+ document.getElementById('openOutputButton').disabled=running;
+ document.getElementById('targetGrid').style.pointerEvents=running?'none':'';
+ document.getElementById('modeRow').style.pointerEvents=running?'none':'';
+ const pill=document.getElementById('statusPill');
+ pill.classList.toggle('running',running);
+ pill.classList.toggle('ready',!running);
+ document.getElementById('statusText').textContent=running?'BUILDING':'READY';
+ document.getElementById('buildButton').textContent=running?'Building...':selectedId==='all'?'Build all':'Build app';
+}
+function showToast(message,isError=false){
+ const toast=document.getElementById('toast');
+ toast.textContent=message;
+ toast.classList.toggle('error',isError);
+ toast.classList.remove('hidden');
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>toast.classList.add('hidden'),4200);
+}
+async function openBuildFolder(){
+ try{const result=parseNativeResult(await nativeOpenBuildFolder());if(!result.success)throw new Error(result.error||'Could not open the build folder.')}
+ catch(error){showToast(error.message||'Could not open the build folder.',true)}
+}
+async function startBuild(){
+ if(buildRunning)return;
+ const target=selectedTarget();
+ const output=document.getElementById('terminalOutput');
+ output.textContent='';
+ buildCursor=0;
+ document.getElementById('terminalStatus').textContent=`Starting ${target.displayName}...`;
+ appendOutput(`Starting ${target.displayName} (${selectedMode})`);
+ appendOutput('Pipeline: apps/build.ps1');
+ appendOutput('');
+ setRunning(true);
+ try{
+  const result=parseNativeResult(await nativeStartBuild(JSON.stringify({id:selectedId,mode:selectedMode})));
+  if(!result.success)throw new Error(result.error||'Build could not be started.');
+  document.getElementById('terminalStatus').textContent='Build process running';
+  pollTimer=setInterval(pollBuild,350);
+ }catch(error){
+  setRunning(false);
+  document.getElementById('terminalStatus').textContent='Build could not start';
+  appendOutput(error.message||'Build could not be started.');
+  showToast(error.message||'Build could not be started.',true);
+ }
+}
+async function pollBuild(){
+ try{
+  const state=parseNativeResult(await nativePollBuild(JSON.stringify({cursor:buildCursor})));
+  if(state.error)throw new Error(state.error);
+  buildCursor=state.nextCursor;
+  appendOutput(state.output);
+  if(!state.running){
+   clearInterval(pollTimer);
+   setRunning(false);
+   if(state.exitCode===0){
+    document.getElementById('terminalStatus').textContent='Build completed successfully';
+    appendOutput('Build completed successfully.');
+   }else{
+    document.getElementById('terminalStatus').textContent=`Build failed (exit code ${state.exitCode})`;
+    appendOutput(`Build failed with exit code ${state.exitCode}.`);
+    showToast(`Build failed (exit code ${state.exitCode}).`,true);
+   }
+  }
+ }catch(error){
+  clearInterval(pollTimer);
+  setRunning(false);
+  document.getElementById('terminalStatus').textContent='Could not read build output';
+  appendOutput(error.message||'Could not read build output.');
+  showToast(error.message||'Could not read build output.',true);
+ }
+}
+document.getElementById('targetGrid').addEventListener('click',event=>{const target=event.target.closest('[data-target]');if(target)selectTarget(target.dataset.target)});
+document.getElementById('modeRow').addEventListener('click',event=>{const mode=event.target.closest('[data-mode]');if(mode)selectMode(mode.dataset.mode)});
+document.getElementById('buildButton').addEventListener('click',startBuild);
+document.getElementById('openOutputButton').addEventListener('click',openBuildFolder);
+document.getElementById('openBuildFolder').addEventListener('click',openBuildFolder);
+document.getElementById('titlebar').addEventListener('mousedown',event=>{if(event.button===0&&!event.target.closest('button'))window.nativeStartDrag?.()});
+renderTargets();
+selectTarget('all');
+</script>
+</body>
+</html>

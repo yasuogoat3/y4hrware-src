@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    @font-face{font-family:"KG Perfect Penmanship";src:url(data:font/ttf;base64,__KG_PERFECT_PENMANSHIP_FONT_BASE64__) format("truetype");font-style:normal;font-weight:400;font-display:swap}
+    :root{--overlay-accent:#4ade80;--overlay-background:rgba(10,18,36,.22);--overlay-surface:rgba(18,18,18,.86);--overlay-surface-solid:#121212;--overlay-text:#eef1fa;--overlay-muted:rgba(238,241,250,.78);--overlay-border:rgba(238,241,250,.15);--overlay-blur:14px;--overlay-radius:12px}
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:transparent;color:var(--overlay-text);font-family:"Segoe UI Variable","Segoe UI",sans-serif;user-select:none}
+    body{padding:1px}
+    button,select,input{font:inherit}
+    .panel{display:flex;width:100%;height:100%;flex-direction:column;gap:6px;padding:9px 11px;border:1px solid var(--overlay-border);border-radius:var(--overlay-radius);background:linear-gradient(140deg,var(--overlay-background),transparent 70%),var(--overlay-surface);backdrop-filter:blur(var(--overlay-blur)) saturate(130%);-webkit-backdrop-filter:blur(var(--overlay-blur)) saturate(130%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 32px rgba(0,0,0,.32)}
+    .head{display:flex;align-items:center;gap:8px;min-height:26px}
+    .brand{flex:1;color:var(--overlay-muted);font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+    .session{max-width:170px;height:25px;padding:0 24px 0 8px;appearance:none;border:1px solid var(--overlay-border);border-radius:calc(var(--overlay-radius)*.65);background-color:var(--overlay-surface);background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 9px) 10px,calc(100% - 6px) 10px;background-repeat:no-repeat;background-size:3px 4px;color:var(--overlay-text);color-scheme:dark;font-size:11px;cursor:pointer}
+    .session[hidden]{display:none}
+    .session:focus-visible{outline:2px solid color-mix(in srgb,var(--overlay-accent) 72%,white 8%);outline-offset:2px}
+    .session option{background:var(--overlay-surface-solid);color:var(--overlay-text)}
+    .close{display:grid;width:25px;height:25px;padding:0;place-items:center;border:1px solid var(--overlay-border);border-radius:calc(var(--overlay-radius)*.65);background:rgba(255,255,255,.05);color:var(--overlay-muted);line-height:0;cursor:pointer}
+    .close:hover{background:rgba(255,255,255,.12);color:var(--overlay-text)}
+    .close svg{display:block;width:13px;height:13px;flex:none}
+    .track{display:flex;align-items:center;gap:10px;min-width:0;cursor:move}
+    .artwork-wrap{position:relative;width:36px;height:36px;flex:none;overflow:hidden;border-radius:calc(var(--overlay-radius)*.75);background:color-mix(in srgb,var(--overlay-accent) 18%,transparent)}
+    .artwork{display:block;width:100%;height:100%;object-fit:cover}
+    .artwork[hidden]{display:none}
+    .note{position:absolute;inset:0;display:grid;place-items:center;color:var(--overlay-accent)}
+    .note svg{width:18px;height:18px}
+    .copy{min-width:0;flex:1}
+    .title,.artist{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .title{font-size:12px;font-weight:750}
+    .artist{margin-top:3px;color:var(--overlay-muted);font-size:11px}
+    .progress{display:grid;grid-template-columns:34px minmax(0,1fr) 40px;align-items:center;gap:8px;color:var(--overlay-muted);font:600 11px Consolas,monospace}
+    .progress input{width:100%;height:4px;margin:0;accent-color:var(--overlay-accent)}
+    .transport{display:flex;align-items:center;justify-content:center;gap:8px}
+    .control{display:grid;width:27px;height:27px;place-items:center;border:1px solid var(--overlay-border);border-radius:calc(var(--overlay-radius)*.7);background:rgba(255,255,255,.055);color:var(--overlay-text);cursor:pointer}
+    .control:hover:not(:disabled){background:rgba(255,255,255,.13)}
+    .control:disabled{opacity:.35;cursor:default}
+    .control svg{width:14px;height:14px}
+    .control.primary{width:31px;height:31px;border:0;background:linear-gradient(135deg,color-mix(in srgb,var(--overlay-accent) 82%,white),var(--overlay-accent));color:#fff}
+    .control.primary svg{width:16px;height:16px}
+    .session option:checked{background:var(--overlay-accent);color:#fff}
+    .empty{color:var(--overlay-muted);font-size:11px}
+    body.compact .panel{gap:4px;padding:7px 9px;border-radius:calc(var(--overlay-radius)*.75)}
+    body.compact .head{min-height:20px;gap:6px}
+    body.compact .brand{font-size:11px}
+    body.compact .session{max-width:135px;height:20px;padding:0 21px 0 5px;background-position:calc(100% - 8px) 8px,calc(100% - 5px) 8px;font-size:11px}
+    body.compact .close{width:20px;height:20px}
+    body.compact .close svg{width:11px;height:11px}
+    body.compact .track{gap:7px}
+    body.compact .artwork-wrap{width:28px;height:28px}
+    body.compact .note svg{width:15px;height:15px}
+    body.compact .title{font-size:11px}
+    body.compact .artist{margin-top:2px;font-size:11px}
+    body.compact .progress{grid-template-columns:34px minmax(0,1fr) 36px;gap:6px;font-size:11px}
+    body.compact .transport{gap:6px}
+    body.compact .control{width:23px;height:23px}
+    body.compact .control svg{width:12px;height:12px}
+    body.compact .control.primary{width:27px;height:27px}
+    body.compact .control.primary svg{width:14px;height:14px}
+    .lyrics-caption{display:none;width:100%;height:100%;align-items:center;justify-content:center;padding:8px 18px}
+    .lyrics-caption-card{position:relative;display:flex;width:min(100%,520px);min-height:88px;align-items:center;justify-content:center;padding:14px 54px 15px 24px;border:1px solid rgba(255,255,255,.2);border-radius:16px;background:rgba(8,10,16,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 12px 40px rgba(0,0,0,.24);text-align:center}
+    .lyrics-caption-copy{min-width:0}
+    .lyrics-caption-kicker{margin-bottom:5px;color:rgba(255,255,255,.68);font-size:8px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}
+    .lyrics-caption-text{color:#fff;font-family:"KG Perfect Penmanship",cursive;font-size:clamp(20px,3vw,34px);font-weight:400;line-height:1.16;text-wrap:balance;-webkit-text-stroke:.35px rgba(0,0,0,.58);text-shadow:0 2px 2px rgba(0,0,0,.6),0 4px 18px rgba(0,0,0,.72)}
+    .lyrics-caption-text.unavailable{color:rgba(255,255,255,.82);font-size:15px;font-weight:400}
+    .lyrics-caption-text.changing{animation:lyrics-caption-in .58s cubic-bezier(.22,1,.36,1) both}
+    @keyframes lyrics-caption-in{from{opacity:.15;filter:blur(.6px)}to{opacity:1;filter:none}}
+    .lyrics-caption-close{position:absolute;top:8px;right:9px;display:grid;width:27px;height:27px;place-items:center;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);line-height:0;cursor:pointer}
+    .lyrics-caption-close:hover{background:rgba(255,255,255,.16);color:#fff}
+    .lyrics-caption-close svg{display:block;width:13px;height:13px}
+    body.lyrics-mode .panel{display:none}
+    body.lyrics-mode .lyrics-caption{display:flex}
+    @media(max-width:560px){.lyrics-caption{padding:8px 12px}.lyrics-caption-card{min-height:76px;padding:12px 44px 12px 14px;border-radius:12px}.lyrics-caption-text{font-size:clamp(18px,5vw,25px)}}
+    .lyrics-caption-kicker{font-size:11px}
+    body.reduce-motion .lyrics-caption-text.changing,body.reduce-motion *{animation:none!important;transition:none!important}
+    body.reduce-transparency .panel,body.reduce-transparency .lyrics-caption-card{background:rgba(18,18,18,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+    body.no-glass-blur .panel,body.no-glass-blur .lyrics-caption-card{backdrop-filter:none;-webkit-backdrop-filter:none}
+    body.high-contrast .panel,body.high-contrast .lyrics-caption-card{border-color:rgba(255,255,255,.28)}
+    body.liquid-glass .panel,body.liquid-glass .lyrics-caption-card{border:1px solid transparent;border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(18,18,18,.12)) padding-box,linear-gradient(var(--overlay-surface),var(--overlay-surface)) padding-box,linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.06)) border-box;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 16px 38px rgba(0,0,0,.34)}
+    body.liquid-glass .control,body.liquid-glass .session,body.liquid-glass .close{border-radius:999px}
+    body.compact.liquid-glass .panel,body.compact.liquid-glass .lyrics-caption-card{border-radius:19px}
+  </style>
+</head>
+<body>
+  <section class="panel">
+    <header class="head">
+      <div class="brand" id="source">Y4hrware Music</div>
+      <select class="session" id="session" aria-label="Windows media session" hidden onchange="selectSession(this.value)"></select>
+      <button class="close" type="button" aria-label="Close music overlay" title="Close overlay" onclick="window.nativeMusicOverlayClose?.()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+    <div class="track" id="drag">
+      <div class="artwork-wrap">
+        <img class="artwork" id="artwork" alt="" hidden>
+        <div class="note" id="artworkFallback" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      </div>
+      <div class="copy"><div class="title" id="title">Nothing playing</div><div class="artist" id="artist">Start playback in a Windows media app</div></div>
+    </div>
+    <div class="progress"><span id="position">0:00</span><input id="seek" type="range" min="0" max="1" value="0" disabled aria-label="Playback position"><span id="duration" title="Time remaining">-0:00</span></div>
+    <div class="transport">
+      <button class="control" id="previous" type="button" title="Previous track" aria-label="Previous track" onclick="control('previous')" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM19 6v12l-9-6z"/></svg></button>
+      <button class="control primary" id="play" type="button" title="Play or pause" aria-label="Play or pause" onclick="control('playPause')" disabled><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="control" id="next" type="button" title="Next track" aria-label="Next track" onclick="control('next')" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM5 6v12l9-6z"/></svg></button>
+    </div>
+  </section>
+  <section class="lyrics-caption" aria-label="Synchronized lyrics">
+    <div class="lyrics-caption-card">
+      <button class="lyrics-caption-close" type="button" aria-label="Close lyrics overlay" title="Close lyrics overlay" onclick="window.nativeMusicOverlayClose?.()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="lyrics-caption-copy">
+        <div class="lyrics-caption-kicker">Now singing</div>
+        <div class="lyrics-caption-text unavailable" id="lyricsCaptionText">Waiting for synchronized lyrics…</div>
+      </div>
+    </div>
+  </section>
+  <script>
+    let durationMs=0,positionAnchorMs=0,positionAnchorAt=0,playing=false,seeking=false;
+    const color=(value,fallback)=>/^#[0-9a-f]{6}$/i.test(value||'')?value:fallback;
+    const rgba=(hex,alpha)=>{const value=color(hex,'#121212').slice(1);return `rgba(${parseInt(value.slice(0,2),16)},${parseInt(value.slice(2,4),16)},${parseInt(value.slice(4,6),16)},${alpha})`};
+    const formatTime=value=>{const seconds=Math.max(0,Math.floor((Number(value)||0)/1000));return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`};
+    const send=async request=>{try{const result=JSON.parse(await window.nativeControlMusic(JSON.stringify(request)));if(!result?.success)throw new Error(result?.error||'Windows rejected the control.')}catch(error){document.getElementById('artist').textContent=error?.message||'Music control failed.'}};
+    function applyTheme(theme={}){
+      const root=document.documentElement.style;
+      const accent=color(theme.accent,'#4ade80'),background=color(theme.background,'#0a1224');
+      const surface=color(theme.surface,'#121212'),text=color(theme.text,'#eef1fa');
+      const reduceTransparency=theme.reduceTransparency===true;
+      const opacity=reduceTransparency?1:Math.max(.7,Math.min(.85,(Number(theme.opacity??55)+30)/100));
+      const blur=reduceTransparency||theme.glassBlurEnabled===false?0:Math.max(0,Math.min(24,Number(theme.blur??6)));
+      const radius=Math.max(0,Math.min(24,Number(theme.radius??10)));
+      const mutedOpacity=theme.highContrast===true?0.9:0.78;
+      const borderOpacity=theme.highContrast===true?0.24:0.15;
+      root.setProperty('--overlay-accent',accent);
+      root.setProperty('--overlay-background',rgba(background,.24));
+      root.setProperty('--overlay-surface',rgba(surface,opacity));
+      root.setProperty('--overlay-surface-solid',surface);
+      root.setProperty('--overlay-text',text);
+      root.setProperty('--overlay-muted',rgba(text,mutedOpacity));
+      root.setProperty('--overlay-border',rgba(text,borderOpacity));
+      root.setProperty('--overlay-blur',`${blur}px`);
+      root.setProperty('--overlay-radius',`${radius}px`);
+      document.body.classList.toggle('reduce-transparency',reduceTransparency);
+      document.body.classList.toggle('no-glass-blur',theme.glassBlurEnabled===false);
+      document.body.classList.toggle('high-contrast',theme.highContrast===true);
+      document.body.classList.toggle('reduce-motion',theme.reduceMotion===true);
+      document.body.classList.toggle('liquid-glass',theme.liquidGlass===true&&!reduceTransparency);
+    }
+    function selectSession(sessionId){void send({action:'selectSession',sessionId})}
+    function control(action){void send({action})}
+    function syncLyricsCloseHitTarget(){
+      const close=document.querySelector('.lyrics-caption-close');
+      if(!close||!document.body.classList.contains('lyrics-mode'))return;
+      const rect=close.getBoundingClientRect();
+      const bounds={left:rect.left,top:rect.top,width:rect.width,height:rect.height,scale:window.devicePixelRatio||1};
+      const update=window.nativeLyricsCloseButtonBounds?.(JSON.stringify(bounds));
+      if(update&&typeof update.catch==='function')
+        update.catch(error=>console.error('Could not update lyrics close button bounds.',error));
+    }
+    function renderClock(){
+      const progress=document.getElementById('seek');
+      if(seeking||!progress)return;
+      const elapsed=playing?Math.max(0,performance.now()-positionAnchorAt):0;
+      const current=Math.min(durationMs,Math.max(0,positionAnchorMs+elapsed));
+      progress.value=String(current);
+      document.getElementById('position').textContent=formatTime(current);
+      document.getElementById('duration').textContent=`-${formatTime(durationMs-current)}`;
+    }
+    document.getElementById('seek').addEventListener('pointerdown',()=>{seeking=true});
+    document.getElementById('seek').addEventListener('input',event=>{seeking=true;document.getElementById('position').textContent=formatTime(event.target.value)});
+    document.getElementById('seek').addEventListener('change',event=>{seeking=false;void send({action:'seek',positionMs:Number(event.target.value)||0})});
+    document.getElementById('seek').addEventListener('blur',()=>{seeking=false});
+    document.getElementById('drag').addEventListener('mousedown',()=>window.nativeStartMusicOverlayDrag?.());
+    window.setMusicOverlay=state=>{
+      document.body.classList.toggle('compact',state?.compact===true);
+      document.body.classList.toggle('lyrics-mode',state?.lyricsMode===true);
+      if(state?.lyricsMode===true)requestAnimationFrame(syncLyricsCloseHitTarget);
+      applyTheme(state?.theme||{});
+      const sessions=Array.isArray(state?.sessions)?state.sessions:[];
+      const picker=document.getElementById('session');
+      picker.hidden=sessions.length<2;
+      if(sessions.length>=2){
+        const options=sessions.map(session=>`${session.id}\n${session.title||session.sourceApp}`);
+        const current=[...picker.options].map(option=>`${option.value}\n${option.textContent}`);
+        if(options.join('\u0000')!==current.join('\u0000')){
+          picker.replaceChildren(...sessions.map(session=>new Option(session.title||session.sourceApp,session.id)));
+        }
+        picker.value=state.selectedSessionId||'';
+      }
+      const active=state?.hasSession===true;
+      const artwork=document.getElementById('artwork');
+      const artworkFallback=document.getElementById('artworkFallback');
+      if(!active||Object.prototype.hasOwnProperty.call(state,'artwork')){
+        const artworkSource=typeof state?.artwork==='string'&&state.artwork.startsWith('data:image/')?state.artwork:'';
+        if(active&&artworkSource){
+          artwork.src=artworkSource;
+          artwork.hidden=false;
+          artworkFallback.hidden=true;
+        }else{
+          artwork.removeAttribute('src');
+          artwork.hidden=true;
+          artworkFallback.hidden=false;
+        }
+      }
+      document.getElementById('title').textContent=active?(state.title||'Untitled track'):'Nothing playing';
+      document.getElementById('artist').textContent=active?([state.artist,state.album].filter(Boolean).join(' · ')||'Windows media session'):'Start playback in a Windows media app';
+      document.getElementById('source').textContent=active?(state.sourceApp||'Windows media session'):'Y4hrware Music';
+      const playback=String(state?.playbackStatus||'');
+      playing=active&&playback==='Playing';
+      const duration=Math.max(0,Number(state?.durationMs)||0);
+      durationMs=duration;
+      positionAnchorMs=Math.min(duration,Math.max(0,Number(state?.positionMs)||0));
+      positionAnchorAt=performance.now();
+      const seek=document.getElementById('seek');
+      seek.max=String(Math.max(1,duration));
+      seek.disabled=!(active&&state.canSeek===true);
+      if(!seeking)renderClock();
+      document.getElementById('duration').textContent=`-${formatTime(duration-positionAnchorMs)}`;
+      document.getElementById('previous').disabled=!(active&&state.canPrevious===true);
+      document.getElementById('next').disabled=!(active&&state.canNext===true);
+      document.getElementById('play').disabled=!(active&&state.canPlayPause===true);
+      document.getElementById('playIcon').innerHTML=playing?'<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+      const caption=document.getElementById('lyricsCaptionText');
+      const lyricState=state?.lyricsOverlay||{};
+      const lyricText=String(lyricState.text||'Waiting for synchronized lyrics…');
+      if(caption&&caption.textContent!==lyricText){
+        caption.textContent=lyricText;
+        caption.classList.remove('changing');
+        void caption.offsetWidth;
+        caption.classList.add('changing');
+      }
+      caption?.classList.toggle('unavailable',lyricState.available!==true);
+    };
+    setInterval(renderClock,250);
+    addEventListener('DOMContentLoaded',()=>{window.nativeMusicOverlayReady?.();requestAnimationFrame(syncLyricsCloseHitTarget)});
+  </script>
+</body>
+</html>

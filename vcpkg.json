@@ -1,0 +1,14 @@
+{
+  "name": "y4hrware",
+  "version-string": "4.1.20",
+  "builtin-baseline": "2750401336fb7c95f6619657a46a7e798661341c",
+  "dependencies": [
+    {
+      "name": "openssl",
+      "default-features": false
+    },
+    {
+      "name": "nlohmann-json"
+    }
+  ]
+}

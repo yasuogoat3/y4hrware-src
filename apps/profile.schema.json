@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Y4hrware application profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "displayName",
+    "windowTitle",
+    "executableName",
+    "icon",
+    "appUserModelId",
+    "dataFolderName",
+    "enabledModules",
+    "defaultTab",
+    "accentColor",
+    "version"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "displayName": { "type": "string", "minLength": 1 },
+    "windowTitle": { "type": "string", "minLength": 1 },
+    "executableName": { "type": "string", "pattern": "^[A-Za-z0-9 ._-]+\\.exe$" },
+    "icon": { "type": "string", "pattern": "^[A-Za-z0-9._-]+\\.ico$" },
+    "appUserModelId": { "type": "string", "minLength": 1 },
+    "dataFolderName": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "enabledModules": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "defaultTab": { "type": "string", "minLength": 1 },
+    "accentColor": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "updateAssetName": { "type": "string", "pattern": "^[A-Za-z0-9._-]+\\.exe$" }
+  }
+}
